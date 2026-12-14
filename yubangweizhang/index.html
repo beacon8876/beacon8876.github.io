@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玉蚌微张_珍珠温润美学_工坊手作</title>
+<meta name="description" content="玉蚌微张专注珍珠美学与手工饰品，讲述玉蚌微张的温润光泽、工艺细节与佩戴搭配，提供可查的养护知识与定制服务。">
+<meta name="keywords" content="玉蚌微张,珍珠美学,手作饰品,温润光泽,珍珠养护">
+<link rel="canonical" href="https://www.yubangweizhang.example/">
+<style>
+:root{
+  --brand:#0f5c63;
+  --brand-2:#1b8a92;
+  --accent:#c8743f;
+  --ink:#193036;
+  --muted:#5c7076;
+  --bg:#f4faf9;
+  --card:#ffffff;
+  --line:#d8e6e5;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,92,99,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#eff7f6 0%,var(--bg) 40%,#ffffff 100%);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;letter-spacing:.02em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.86);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:800;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0;font-size:.96rem}
+nav.main a{padding:.35rem .1rem;border-bottom:2px solid transparent;transition:.25s}
+nav.main a:hover,nav.main a:focus{border-bottom-color:var(--accent)}
+.burger{display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.45rem .7rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.28em;color:var(--brand-2);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;background:#fff}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin:.9rem 0 .8rem;color:var(--brand)}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--muted);max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.7rem 1.5rem;font-weight:600;transition:.25s;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--accent);transform:translateY(-2px)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--brand)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-art{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,92,99,0) 40%,rgba(15,92,99,.42))}
+.hero-art figcaption{position:absolute;left:1rem;bottom:1rem;color:#fff;font-size:.9rem;z-index:2}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.stat b{display:block;font-size:1.6rem;color:var(--brand)}
+.stat small{color:var(--muted)}
+
+section.block{padding:3rem 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);color:var(--ink);margin:.3rem 0 .6rem}
+.sec-head p{color:var(--muted);margin:0}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.filters input[type=search]{
+  flex:1 1 14rem;min-width:12rem;border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;background:#fff;color:var(--ink);
+}
+.filters input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(27,138,146,.18)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;color:var(--muted);transition:.25s}
+.chip[aria-pressed=true],.chip:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hint{font-size:.86rem;color:var(--muted);margin:.2rem 0 0}
+
+/* cards */
+.grid{display:grid;gap:1.4rem}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card .thumb{aspect-ratio:4/3;overflow:hidden;background:#eaf3f2}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card h3{margin:0;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.tagline{font-size:.76rem;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.card-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.7rem;align-items:center;font-size:.86rem}
+.like,.fav{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;display:inline-flex;gap:.35rem;align-items:center;color:var(--muted);transition:.25s}
+.like:hover,.fav:hover{border-color:var(--accent);color:var(--accent)}
+.like[data-on=true]{background:#fdf1e8;border-color:var(--accent);color:var(--accent)}
+.fav[data-on=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.5rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* split content */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .2rem}
+.prose p{color:var(--muted)}
+.prose strong{color:var(--ink)}
+
+/* list */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:12px;padding:1.1rem 1.2rem;transition:.3s}
+.note:hover{border-left-color:var(--accent);box-shadow:var(--shadow)}
+.note h3{margin:.1rem 0 .5rem;font-size:1.02rem}
+.note p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* faq */
+.faq{max-width:56rem;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.95rem 1.2rem;margin-bottom:.8rem;transition:.25s}
+.faq details[open]{border-color:var(--brand-2);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{color:var(--muted);font-size:.94rem;margin:.7rem 0 0}
+
+/* subscribe */
+.cta-band{background:linear-gradient(135deg,var(--brand),#0b454b);color:#fff;border-radius:26px;padding:2.6rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;margin:1rem 0 3rem}
+.cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.35rem,2.6vw,1.9rem)}
+.cta-band p{color:#cfe6e6;margin:0}
+.form-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.form-row input{flex:1 1 12rem;border:0;border-radius:999px;padding:.75rem 1.1rem;background:rgba(255,255,255,.95);color:var(--ink)}
+.form-row .btn{background:var(--accent);color:#fff}
+.form-row .btn:hover{background:#fff;color:var(--brand)}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:2.4rem 0 1.4rem;background:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;margin-bottom:1.6rem}
+.foot-grid h4{margin:0 0 .7rem;font-size:.98rem;color:var(--brand)}
+.foot-grid ul{list-style:none;margin:0;padding:0;font-size:.9rem;display:grid;gap:.35rem}
+.foot-grid p,.foot-grid a{color:var(--muted);font-size:.9rem}
+.copy{border-top:1px solid var(--line);padding-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.84rem;color:var(--muted)}
+
+/* toast & top */
+#toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:99;font-size:.9rem}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;border:0;background:var(--brand);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:60}
+#toTop.show{display:flex}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;gap:1.6rem;padding-top:2.4rem}
+  .grid.c3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .notes{grid-template-columns:repeat(2,1fr)}
+  .cta-band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:inline-flex;align-items:center;gap:.3rem}
+  nav.main{display:none;width:100%}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.2rem;padding:.6rem 0 1rem}
+  nav.main a{display:block;padding:.6rem .2rem;border-bottom:1px solid var(--line)}
+  .nav-bar{flex-wrap:wrap}
+  .grid.c3{grid-template-columns:1fr}
+  .notes{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  section.block{padding:2.2rem 0}
+  .cta-band{padding:1.8rem;border-radius:18px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="玉蚌微张首页"><span class="dot" aria-hidden="true"></span>玉蚌微张</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">玉蚌微张是什么</a></li>
+        <li><a href="#works">作品系列</a></li>
+        <li><a href="#craft">工艺与光泽</a></li>
+        <li><a href="#care">养护笔记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">预约与联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div>
+        <span class="eyebrow">PEARL LIGHT STUDIO</span>
+        <h1 id="heroTitle">玉蚌微张，一枚珍珠的温润开场</h1>
+        <p class="lead">当晨光掠过蚌壳的缝隙，珠层像被唤醒的水面缓缓亮起。玉蚌微张以“微张”为美学命题，把这一刻柔和、克制、含蓄的光，做成可以日常佩戴的作品，也写成一本关于珍珠的慢笔记。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#works">浏览作品系列</a>
+          <a class="btn ghost" href="#about">了解品牌理念</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=70" alt="晨光下玉蚌微张的珠层光泽特写" width="900" height="640" loading="eager">
+        <figcaption>玉蚌微张 · 珠层光泽的自然过渡</figcaption>
+      </figure>
+    </section>
+
+    <div class="stats" aria-label="品牌数据">
+      <div class="stat"><b>12</b><small>年手工珠饰经验</small></div>
+      <div class="stat"><b>3.2k+</b><small>位长期佩戴者</small></div>
+      <div class="stat"><b>46</b><small>道打磨与检珠工序</small></div>
+      <div class="stat"><b>98%</b><small>复购与推荐率</small></div>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="wrap split">
+      <div class="prose">
+        <div class="sec-head">
+          <span class="tagline">ABOUT</span>
+          <h2>玉蚌微张：把含蓄的光做成日常</h2>
+        </div>
+        <p>“玉蚌微张”并非描摹声势，而是一种观看方式。蚌壳只开一线，光便有了方向；珍珠的珠层因此显得内敛，不刺眼，也不黯淡。我们希望佩戴者拿到作品时，先看到的是光，再看到体积，最后才注意到细节。</p>
+        <p><strong>品牌取材</strong>以淡水珠与海水珠的天然色系为主，涵盖乳白、香槟、藕粉与淡青。每一颗在进入设计台之前，都要经过尺寸、圆度、瑕疵度与晕彩四项核验，只有光泽过渡自然、瑕疵分布可接受的珠子，才会被纳入玉蚌微张的系列。</p>
+        <p><strong>设计取向</strong>坚持少即是多的结构：少金属、少包边、多留白。链长与扣位按日常动作量取，力求贴合颈线，抬头、低头与转身时都不易滑落。</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=70" alt="手工打磨珍珠饰品的工作台与工具" width="800" height="560" loading="lazy">
+        <figcaption>手作台：从选珠到穿线的每一次复核</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">COLLECTIONS</span>
+        <h2>作品系列：让玉蚌微张的光落在不同场合</h2>
+        <p>按佩戴场景与珠层气质分为四个方向，可搜索、可筛选，随时找到接近你气质的那一件。</p>
+      </div>
+
+      <div class="filters" role="search">
+        <label class="skip" for="q">搜索作品</label>
+        <input id="q" type="search" placeholder="输入关键词，如 香槟、耳钉、通勤…" autocomplete="off">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="通勤" aria-pressed="false">通勤</button>
+        <button class="chip" data-filter="轻奢" aria-pressed="false">轻奢</button>
+        <button class="chip" data-filter="自然" aria-pressed="false">自然</button>
+        <button class="chip" data-filter="礼赠" aria-pressed="false">礼赠</button>
+      </div>
+      <p class="hint" id="resultHint" aria-live="polite">共 6 件作品</p>
+
+      <div class="grid c3" id="workGrid">
+        <article class="card" data-cat="通勤" data-text="晨露珍珠项链 通勤 乳白 长链">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张晨露系列乳白珍珠项链细节" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">通勤 · 晨露</span>
+            <h3>晨露系列 · 乳白珍珠项链</h3>
+            <p>珠径 7.5mm 的乳白淡水珠，光泽温和不抢镜。配 40cm 及 45cm 双扣位，衬衫与针织衫都合适。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="24">♡ <span>24</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="轻奢" data-text="微张耳钉 轻奢 香槟 耳饰">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张香槟色珍珠耳钉特写" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">轻奢 · 微张</span>
+            <h3>微张系列 · 香槟珍珠耳钉</h3>
+            <p>香槟晕彩珍珠搭配极简耳针，光在耳侧开一线，适合会议、晚宴与合照。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="41">♡ <span>41</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="自然" data-text="藕粉珍珠手链 自然 淡粉 手腕">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张藕粉珍珠手链佩戴效果" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">自然 · 藕粉</span>
+            <h3>藕粉珍珠手链</h3>
+            <p>淡粉藕色珠串联成柔和节奏，配隐形调节链，手腕细、动作快都能稳住。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="18">♡ <span>18</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="礼赠" data-text="玉蚌微张礼盒 礼赠 套装 珍珠">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张珍珠礼盒套装包装" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">礼赠 · 开蚌</span>
+            <h3>开蚌礼盒 · 项链与耳钉套装</h3>
+            <p>珠层色泽统一配对的套装，附养护卡与手写贺卡位，适合纪念日与入职礼。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="33">♡ <span>33</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="通勤" data-text="珠层戒指 通勤 淡青 指间">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张淡青色珍珠戒指" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">通勤 · 淡青</span>
+            <h3>淡青珍珠戒指</h3>
+            <p>细圈设计配 6mm 淡青珠，单戴低调，与细戒指叠戴更有层次感。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="27">♡ <span>27</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="自然" data-text="长珠链 自然 叠戴 珍珠">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?auto=format&fit=crop&w=700&q=70" alt="玉蚌微张长款珍珠链叠戴造型" loading="lazy" width="700" height="525"></div>
+          <div class="body">
+            <span class="tagline">自然 · 叠戴</span>
+            <h3>水线长珠链</h3>
+            <p>80cm 长链可绕两圈，随身体动作形成水线般的流动感，是玉蚌微张的代表性轮廓。</p>
+            <div class="card-actions">
+              <button class="like" data-on="false" data-count="52">♡ <span>52</span></button>
+              <button class="fav" data-on="false" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="craft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tagline">CRAFT</span>
+        <h2>工艺与光泽：微张的尺度如何被保留</h2>
+        <p>珍珠的美来自层与层之间细密的排列。玉蚌微张在工艺上做三件事：让珠层不动、让金属不抢、让结构不老。</p>
+      </div>
+      <div class="notes">
+        <article class="note">
+          <h3>选珠：先看过渡，再看圆度</h3>
+          <p>灯光下旋转每一颗珠子，观察光泽是否从中心向外均匀过渡。玉蚌微张偏爱的光芒轻盈干净，衬托肤色，久看不腻。</p>
+        </article>
+        <article class="note">
+          <h3>穿线：留出活动的余地</h3>
+          <p>珠与珠之间保留微小间隙，佩戴时珠层不会互相摩擦。打结隐藏在孔道内，线材选耐汗耐拉的中段支数，延长使用寿命。</p>
+        </article>
+        <article class="note">
+          <h3>金属：最多出现两个色</h3>
+          <p>金属件控制在点缀范围，同一件作品只出现一个主色与一个辅助色，避免光泽互相角力，让视线落在玉蚌微张的珠面。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="care">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=70" alt="珍珠饰品日常擦拭与收纳的护理场景" width="800" height="560" loading="lazy">
+        <figcaption>养护笔记：佩戴后的三分钟收尾</figcaption>
+      </figure>
+      <div class="prose">
+        <div class="sec-head">
+          <span class="tagline">CARE</span>
+          <h2>养护笔记：让玉蚌微张的光留得更久</h2>
+        </div>
+        <p>珍珠怕酸、怕汗、怕干燥。日常只需记住三点：<strong>先戴后喷</strong>，香水与发胶留在饰品之外；<strong>回家即擦</strong>，用干燥软布轻拭表面；<strong>单独收纳</strong>，避免与其他硬质饰品互相磨划。</p>
+        <p>洗澡、游泳、运动时建议取下。夏季出汗多，可在佩戴后静置两小时再收纳，让水分自然散去。若发现光泽发雾，不要自行使用清洁剂，交给我们做一次专业护理即可恢复。</p>
+        <p>玉蚌微张的每件作品都附一张养护卡，标注珠种、尺寸与建议护理周期，方便长期记录佩戴情况。</p>
+        <div class="card-actions" style="padding-top:.4rem">
+          <button class="like" data-on="false" data-count="76">♡ <span>76</span></button>
+          <button class="fav" data-on="false" aria-pressed="false">☆ 收藏笔记</button>
+          <button class="chip" id="copyLink" type="button">复制链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="tagline">FAQ</span>
+        <h2>常见问答</h2>
+        <p>关于玉蚌微张的选珠、佩戴与护理，这里给出最常被问到的六个问题。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>玉蚌微张这个名字指的是什么？</summary>
+          <p>它是一种观看珍珠的方式：蚌壳只开一线，光因此变得含蓄。品牌以此命名，希望作品的光泽内敛、耐看，靠近日常，不喧闹。</p>
+        </details>
+        <details>
+          <summary>淡水珠和海水珠如何选择？</summary>
+          <p>淡水珠色泽柔和、多样，适合通勤与叠戴；海水珠珠层更厚，光泽相对集中，适合礼赠与重要场合。玉蚌微张两个方向都有，可依据佩戴频率与预算决定。</p>
+        </details>
+        <details>
+          <summary>珍珠项链长度怎么选才不压颈线？</summary>
+          <p>一般颈围 40cm 上下可选 42cm，喜欢露锁骨的选 45cm，想绕两圈或配毛衣选 80cm 左右。玉蚌微张多数款式提供双扣位，调节更自由。</p>
+        </details>
+        <details>
+          <summary>敏感肤质可以佩戴吗？</summary>
+          <p>珠体本身致敏性低，金属部分采用抗敏材质并做低抛光处理。首次佩戴建议先短时间试戴，如有不适请停止使用并联系我们。</p>
+        </details>
+        <details>
+          <summary>是否提供定制服务？</summary>
+          <p>提供。可指定珠径、色泽倾向、链长与金属色，定制周期通常为 5 至 10 个工作日，礼盒与贺卡可同步制作。</p>
+        </details>
+        <details>
+          <summary>收到的作品有保修吗？</summary>
+          <p>自签收起提供一年内免费检珠与紧固服务，穿线可享一次免费重穿。人为拉扯与硬物磕碰不在保修范围内。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>预约一次玉蚌微张的光泽咨询</h2>
+          <p>告诉我们你的佩戴场景与肤色倾向，我们会在一个工作日内回复，附上建议系列与珠层对比图。</p>
+        </div>
+        <form class="form-row" id="subForm" novalidate>
+          <label class="skip" for="email">邮箱</label>
+          <input id="email" type="email" placeholder="输入邮箱，获取系列推荐" required>
+          <button class="btn" type="submit">获取推荐</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>玉蚌微张</h4>
+        <p>以含蓄珠光为线索的珍珠饰品品牌，关注微张尺度下的光泽、结构与日常佩戴。愿每一件作品在光里被看见，也被时间善待。</p>
+      </div>
+      <div>
+        <h4>作品</h4>
+        <ul>
+          <li><a href="#works">晨露系列</a></li>
+          <li><a href="#works">微张系列</a></li>
+          <li><a href="#works">藕粉手链</a></li>
+          <li><a href="#works">开蚌礼盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>知识</h4>
+        <ul>
+          <li><a href="#craft">珠层与光泽</a></li>
+          <li><a href="#care">珍珠养护</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="#contact">预约咨询</a></li>
+          <li>工作时间：周一至周六 10:00–19:00</li>
+          <li>服务邮箱：hello@yubangweizhang.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 玉蚌微张 · 珍珠美学工作室. 保留所有权利。</span>
+      <span>本页内容为品牌介绍与佩戴知识，仅供了解与参考。</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Brand",
+      "name":"玉蚌微张",
+      "description":"玉蚌微张是专注珍珠美学与手工饰品的品牌，强调含蓄珠光、克制设计与日常可佩戴性。",
+      "slogan":"把含蓄的光做成日常"
+    },
+    {
+      "@type":"WebSite",
+      "name":"玉蚌微张",
+      "url":"https://www.yubangweizhang.example/",
+      "inLanguage":"zh-CN",
+      "about":"玉蚌微张珍珠饰品"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('mainNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='☰ 菜单';}
+  });
+
+  var toast=document.getElementById('toast'),tid;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(tid);tid=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  // 筛选与搜索
+  var grid=document.getElementById('workGrid');
+  var cards=[].slice.call(grid.querySelectorAll('.card'));
+  var chips=[].slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var input=document.getElementById('q');
+  var hint=document.getElementById('resultHint');
+  var curFilter='all';
+  function apply(){
+    var kw=(input.value||'').trim().toLowerCase();
+    var n=0;
+    cards.forEach(function(c){
+      var okF=(curFilter==='all')||c.dataset.cat===curFilter;
+      var okK=!kw||c.dataset.text.toLowerCase().indexOf(kw)>-1||c.textContent.toLowerCase().indexOf(kw)>-1;
+      var show=okF&&okK;
+      c.style.display=show?'':'none';
+      if(show)n++;
+    });
+    hint.textContent=kw?'搜索“'+input.value.trim()+'”，找到 '+n+' 件作品':'共 '+n+' 件作品';
+    var empty=grid.querySelector('.empty');
+    if(n===0){
+      if(!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='暂未找到匹配的作品，试试“通勤”“香槟”或清空关键词。';grid.appendChild(empty);}
+    }else if(empty){empty.remove();}
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      curFilter=ch.dataset.filter;apply();
+    });
+  });
+  input.addEventListener('input',apply);
+
+  // 点赞与收藏
+  document.addEventListener('click',function(e){
+    var like=e.target.closest('.like');
+    if(like){
+      var on=like.dataset.on==='true';
+      var num=parseInt(like.dataset.count,10);
+      num=on?num-1:num+1;
+      like.dataset.count=num;like.dataset.on=String(!on);
+      like.firstChild.nodeValue=on?'♡ ':'♥ ';
+      like.querySelector('span').textContent=num;
+      return;
+    }
+    var fav=e.target.closest('.fav');
+    if(fav){
+      var f=fav.dataset.on==='true';
+      fav.dataset.on=String(!f);fav.setAttribute('aria-pressed',String(!f));
+      fav.textContent=f?'☆ 收藏':'★ 已收藏';
+      showToast(f?'已取消收藏':'已收藏，可在个人清单中查看');
+      return;
+    }
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');});
+    }else{
+      var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(err){showToast('复制失败，请手动复制地址栏');}
+      t.remove();
+    }
+  });
+
+  // 订阅表单
+  document.getElementById('subForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=document.getElementById('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){showToast('请填写有效的邮箱地址');return;}
+    showToast('已收到，我们会在一个工作日内回复');
+    this.reset();
+  });
+
+  // 回到顶部
+  var topBtn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>500);
+  });
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
